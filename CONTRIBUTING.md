@@ -33,7 +33,7 @@
 - `cargo clippy --workspace --all-targets -- -D warnings`：静态检查
 - `cargo test --workspace --all-targets`：自动化测试
 
-工具链配置见 `rust-toolchain.toml`（stable，含 rustfmt 与 clippy）。Cargo Workspace 是否拆分 Crate 以模块边界为依据，不要为了追求 crate 数量而过度拆分。
+工具链配置见 `rust-toolchain.toml`（Rust 1.98，含 rustfmt、clippy、rust-docs）；本地安装 rustup 后，进入仓库目录会自动切换到该工具链。Cargo Workspace 是否拆分 Crate 以模块边界为依据，不要为了追求 crate 数量而过度拆分。
 
 ## 4. 错误处理
 

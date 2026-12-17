@@ -12,6 +12,10 @@ Closes #
 - [ ] `cargo clippy --workspace --all-targets -- -D warnings`
 - [ ] `cargo test --workspace --all-targets`
 
+## 影响范围
+
+<!-- 影响的模块、配置或兼容性变化 -->
+
 ## 其他说明
 
-<!-- 影响范围、已知限制或需要评审关注的点 -->
+<!-- 已知限制或需要评审关注的点 -->
