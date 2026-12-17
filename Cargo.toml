@@ -1,8 +1,8 @@
 [package]
 name = "agenthub-platform"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
-description = "基于 Rust 的 AI Agent 后端与平台系统"
+description = "一个面向学习、工程实践与求职辅助的AI Agent后端与平台工程项目"
 repository = "https://github.com/borenchan/agenthub-platform"
 
 [dependencies]
