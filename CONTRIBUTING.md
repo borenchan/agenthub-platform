@@ -27,14 +27,13 @@
 
 ## 3. Rust 代码质量
 
-初始建议使用以下工具，最终配置在工程初始化阶段确认：
+提交前应确保以下检查通过，CI 会自动执行：
 
-- `cargo fmt`：格式化
-- `cargo clippy`：静态检查
-- `cargo test`：自动化测试
-- Cargo Workspace：统一管理多个 crate（是否拆分以模块边界为依据）
+- `cargo fmt --all -- --check`：格式化检查
+- `cargo clippy --workspace --all-targets -- -D warnings`：静态检查
+- `cargo test --workspace --all-targets`：自动化测试
 
-不要为了追求 crate 数量而过度拆分。只有当模块边界、依赖方向或独立测试需求明确时，才考虑拆分。
+工具链配置见 `rust-toolchain.toml`（stable，含 rustfmt 与 clippy）。Cargo Workspace 是否拆分 Crate 以模块边界为依据，不要为了追求 crate 数量而过度拆分。
 
 ## 4. 错误处理
 
@@ -69,3 +68,10 @@
 - 是否引入新的依赖和复杂度；
 - 测试是否覆盖关键场景；
 - 是否存在无法解释的代码。
+
+## 7. 提交与分支约定
+
+- `main` 分支保持可运行，改动通过分支 + PR 合入。
+- 分支命名：`feat/<简述>`、`fix/<简述>`、`docs/<简述>`、`chore/<简述>`。
+- 提交信息遵循 Conventional Commits，例如 `feat: 添加模型网关接口`、`fix: 修复配置解析错误`。
+- 合并前需通过 CI 检查，并在 PR 中关联对应 Issue。
