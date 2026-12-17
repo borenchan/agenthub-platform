@@ -4,5 +4,6 @@ version = "1.0.0"
 edition = "2024"
 description = "一个面向学习、工程实践与求职辅助的AI Agent后端与平台工程项目"
 repository = "https://github.com/borenchan/agenthub-platform"
+license = "Apache-2.0"
 
 [dependencies]

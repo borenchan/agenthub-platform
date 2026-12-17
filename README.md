@@ -44,10 +44,30 @@ AgentHub 是一个面向学习、工程实践与求职辅助的AI Agent后端与
 5. **重视工程质量**：在完成功能的前提下，保证正确性、可测试性、可观测性和可维护性。保持适当的基准测试，和Code Review。
 6. **阶段性交付**：每周有明确产出和验收标准，通过Github Project 看板来追踪项目进度。（[八周路线图 · AgentHub Development](https://github.com/users/borenchan/projects/2/views/3)）
 
+## 目录结构
+
+```text
+.
+├── .github/                # CI、Issue/PR 模板与项目同步工作流
+├── docs/                   # 学习与项目管理文档
+├── src/                    # 源码入口
+├── Cargo.toml              # 项目元数据与依赖
+├── rust-toolchain.toml     # Rust 工具链配置
+├── rustfmt.toml / clippy.toml
+├── README.md
+├── ROADMAP.md
+├── CONTRIBUTING.md
+└── LICENSE
+```
+
 ## 文档导航
 
 - [8 周开发路线图](ROADMAP.md)
 - [学习方式方法建议](docs/学习方式方法建议.md)
 - [开发规范](CONTRIBUTING.md)
 - [项目管理指南](docs/项目管理指南.md)
+
+## 许可证
+
+本项目基于 [Apache License 2.0](LICENSE) 开源。
 

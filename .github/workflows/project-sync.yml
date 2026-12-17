@@ -1,0 +1,61 @@
+name: Sync Project
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: read
+  projects: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const projectId = 'PVT_kwHOBcAhyc4BwDbC';
+            const issueId = context.payload.issue.node_id;
+
+            const query = `query($projectId: ID!) {
+              node(id: $projectId) {
+                ... on ProjectV2 {
+                  items(first: 100) {
+                    nodes { id content { ... on Issue { id } } }
+                  }
+                }
+              }
+            }`;
+            const result = await github.graphql(query, { projectId });
+            const item = result.node.items.nodes.find(
+              (node) => node.content && node.content.id === issueId
+            );
+            if (!item) {
+              core.warning('该 Issue 不在 Project 中，跳过字段同步');
+              return;
+            }
+
+            const mutation = `mutation($input: UpdateProjectV2ItemFieldValueInput!) {
+              updateProjectV2ItemFieldValue(input: $input) { projectV2Item { id } }
+            }`;
+
+            // Status -> 已完成
+            await github.graphql(mutation, {
+              input: {
+                projectId,
+                itemId: item.id,
+                fieldId: 'PVTSSF_lAHOBcAhyc4BwDbCzhuBO0U',
+                value: { singleSelectOptionId: '98236657' },
+              },
+            });
+
+            // Progress -> 100
+            await github.graphql(mutation, {
+              input: {
+                projectId,
+                itemId: item.id,
+                fieldId: 'PVTF_lAHOBcAhyc4BwDbCzhuBPWA',
+                value: { number: 100 },
+              },
+            });
