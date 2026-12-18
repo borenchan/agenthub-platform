@@ -114,11 +114,12 @@ runtime/app 只认 trait；server 启动时把具体适配器装配进端口。�
 
 | 架构层 | Crate | Milestone |
 |---|---|---|
-| 横切基础/骨架 | common、core | M1 |
+| 横切基础 | common | M1（#9） |
+| 核心·领域与生命周期 | core | M1（#8）、M2（#15） |
 | 核心平台层 | model、runtime、tool | M2 |
-| 应用服务层 | app、api | M3（api 骨架 #10）、M2（Agent 管理 #41） |
+| 应用服务层 | app、api | M2（#41）、M3（#42、#10） |
 | 持久化层 | store | M3 |
 | 治理与可观测性 | telemetry + api middleware | M4 |
-| 基础设施/组合根 | server | M1 启动、M4 部署 |
+| 组合根/基础设施 | server | M3（#10 启动）、M4（#37 部署） |
 
 本方案可直接指导 #8（领域模型落 core）、#9（错误配置落 common）、#10（服务骨架落 api/server）的骨架搭建。
