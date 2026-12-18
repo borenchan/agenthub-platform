@@ -3,7 +3,8 @@
 crates/*/target
 crates/*/Cargo.lock
 
+.archify/
+
 # ai文件禁止提交
-AGENTS.md
 CLAUDE.md
 .claude
