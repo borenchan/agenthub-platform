@@ -1,8 +1,7 @@
 # AgentHub Workspace 与 Crate 分层设计
 
-> 文档版本：v2.0（正式）  
+> 文档版本：v1.0（正式）  
 > 状态：已确认  
-> 确认日期：2026-12-21（取代 2026-12-18 版中六边形/ports 与独立 common 两条决策）  
 > 对应 Issue：[#7](https://github.com/borenchan/agenthub-platform/issues/7)（M1 · 第 2 周）  
 > 依据：[总体项目架构设计](AgentHub-总体项目架构设计.md)、[ROADMAP.md](../../ROADMAP.md)  
 > 说明：本文只定代码边界与依赖方向，不实现业务逻辑；后续随评审演进，不作为不可调整的最终决定。
@@ -97,7 +96,7 @@ flowchart TD
 - **替代 D·独立 common crate**：第一阶段基础类型量少，独立 crate 收益小，属为拆分而拆分；并入 core，待真实复用压力再拆。
 - **推荐 9 crate 中粒度**：边界=架构层，正向依赖直观，core 改动只重编下游、可并行编译、按 crate 测试。
 
-## 7. 已确认决策（2026-12-21）
+## 7. 已确认决策
 
 1. 普通模块化架构：模块公开接口 + 正向依赖规则；不采用六边形/依赖倒置装配。
 2. 9 crate（8 lib + server bin）；core 含基础类型/错误/配置，不单独抽 common。
