@@ -1,0 +1,17 @@
+[package]
+name = "agenthub-runtime"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+repository.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+agenthub-core.workspace = true
+agenthub-model.workspace = true
+agenthub-tool.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

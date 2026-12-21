@@ -1,9 +1,44 @@
-[package]
-name = "agenthub-platform"
+[workspace.package]
 version = "1.0.0"
 edition = "2024"
 description = "一个面向学习、工程实践与求职辅助的AI Agent后端与平台工程项目"
 repository = "https://github.com/borenchan/agenthub-platform"
 license = "Apache-2.0"
+authors = ["boren1007@qq.com"]
 
-[dependencies]
+[workspace]
+members = [
+  "crates/*"
+] 
+# edition 2024 对应 resolver 3；virtual workspace 必须显式声明
+resolver = "3"
+
+# 公共依赖版本管理（统一版本，避免冲突）
+[workspace.dependencies]
+# 内部 crate 统一走 path，子包用 xxx.workspace = true 引用
+agenthub-core = { path = "crates/core" }
+agenthub-model = { path = "crates/model" }
+agenthub-runtime = { path = "crates/runtime" }
+agenthub-tool = { path = "crates/tool" }
+agenthub-app = { path = "crates/app" }
+agenthub-api = { path = "crates/api" }
+agenthub-store = { path = "crates/store" }
+agenthub-telemetry = { path = "crates/telemetry" }
+# 三方库
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tracing = "0.1"
+
+# 工作区 lint：禁止使用处绝对路径（用 use 导入短名），restriction lint 默认 allow，显式开启
+# rustfmt 管不了使用处全路径（imports_granularity 只管 use 聚合且 nightly-only）；clippy absolute_paths 专管此场景
+[workspace.lints.clippy]
+absolute_paths = "warn"
+
+# 发布构建体积优化
+[profile.release]
+opt-level = "s"      # 体积优先
+lto = true           # 跨 crate 链接时优化，去重内联代码
+codegen-units = 1    # 单代码生成单元，配合 LTO 最大化去重
+panic = "abort"      # 移除 unwind landing pads（项目无 catch_unwind/Drop 终端守卫，无影响）
+strip = "symbols"    # 剥离符号信息（PDB 独立保留供调试）
